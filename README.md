@@ -125,9 +125,9 @@ This activity creates the baseline environment used for secure report distributi
 
 <img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/5b571245-b4da-4767-ac10-0745e35548fe" />
 
-<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/fd8c8da4-7b78-4621-bc23-a9c4d8082246" />
+<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/dea1b5d5-0bc9-4115-bad0-ff1d2fa764cc" />
 
-![Uploading image.png…]()
+<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/0e5bc82e-afdb-4488-b043-3894ad3c2f7e" />
 
 
 ### Validate the Environment
@@ -194,9 +194,16 @@ This activity configures a shared authentication method between the semantic mod
 
 ### Review Data Source Settings
 
-- [ ] Open Semantic Model Settings.
+- [X] Open Semantic Model Settings.
 - [ ] Navigate to Data Source Credentials.
 - [ ] Review the configured authentication method.
+
+<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/12d3532a-31ac-47a3-a586-17c7e127410e" />
+
+<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/fce203db-b778-4673-a033-86d35b37220c" />
+
+<img width="3839" height="2155" alt="image" src="https://github.com/user-attachments/assets/f2e0c143-8741-4211-bd36-11c5015aa9f0" />
+
 
 ### Configure Fixed Identity
 
@@ -249,6 +256,9 @@ This activity packages reports into a governed distribution channel for external
 - [ ] Verify successful publication.
 - [ ] Verify audience visibility.
 - [ ] Verify report availability.
+
+<img width="3839" height="2158" alt="image" src="https://github.com/user-attachments/assets/49e8b414-cc54-4e60-837e-3b34a75397ce" />
+
 
 ### Expected Result
 
