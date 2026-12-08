@@ -87,19 +87,54 @@ This activity creates the baseline environment used for secure report distributi
 
 ### Create Workspace Resources
 
-- [ ] Open Microsoft Fabric.
-- [ ] Create a new workspace named `FabricSecurityLab`.
-- [ ] Create a new Lakehouse.
-- [ ] Upload a sample sales dataset.
-- [ ] Load the dataset into a Delta table.
-- [ ] Create a semantic model from the Lakehouse.
-- [ ] Create a report using the semantic model.
+- [X] Open Microsoft Fabric.
+- [X] Create a new workspace named `Exp-DP600-Report-Distribution-External-Users`.
+- [X] Create a new Lakehouse.
+- [X] Upload a sample sales dataset.
+- [X] Load the dataset into a Delta table.
+- [X] Create a semantic model from the Lakehouse.
+- [X] Create a report using the semantic model.
+
+<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/de77df9b-2bde-446f-b3b6-c1ba57165099" />
+
+<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/1690b2a9-f76b-4aec-836f-19ed02b32335" />
+
+<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/ab856ea6-11c9-4305-a25e-0fba70ca2e97" />
+
+<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/3cd678d9-c3d7-4b42-b030-5cd10a35c602" />
+
+<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/1a91ebad-9f83-46ad-99e5-58dd0a65c481" />
+
+<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/27ee6e8a-d34f-499f-82a4-8feadf9fbb95" />
+
+<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/688feb5b-d796-40a8-84d3-b74685e43329" />
+
+<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/e3bbdfea-a846-49cf-82fa-b5cea4a849de" />
+
+<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/97b3e48e-372f-4ada-b716-c9c0e9b9dcb6" />
+
+<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/0336fd46-e2a7-46bf-9b65-a707bb28533e" />
+
+<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/770aada6-d7c2-4862-9b87-8f24a8925faf" />
+
+<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/677397aa-04a6-40a7-b59c-bc5254885d83" />
+
+<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/47135755-0058-4c72-99ad-c3053c054590" />
+
+<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/5091c304-d86a-4776-926c-8eab431f303b" />
+
+<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/5b571245-b4da-4767-ac10-0745e35548fe" />
+
+<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/fd8c8da4-7b78-4621-bc23-a9c4d8082246" />
+
+![Uploading image.png…]()
+
 
 ### Validate the Environment
 
-- [ ] Confirm successful dataset loading.
-- [ ] Confirm semantic model creation.
-- [ ] Confirm report rendering.
+- [X] Confirm successful dataset loading.
+- [X] Confirm semantic model creation.
+- [X] Confirm report rendering.
 
 ### Expected Result
 
@@ -122,12 +157,6 @@ This activity configures Row-Level Security to restrict data visibility for exte
 ### Prepare the Security Dataset
 
 The sample dataset must contain a region identifier.
-
-| Customer | Region | Revenue |
-|-----------|----------|----------|
-| Contoso | North America | 1000 |
-| Fabrikam | Europe | 800 |
-| Adventure Works | South America | 500 |
 
 ### Create Security Roles
 
