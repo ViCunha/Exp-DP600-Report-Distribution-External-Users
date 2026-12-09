@@ -36,7 +36,7 @@ The lab focuses on implementing a secure content sharing architecture and valida
 ## Architecture Overview
 
 ```text
-Lakehouse
+Azure SQL Server
     │
     ▼
 Semantic Model
@@ -85,15 +85,23 @@ External Partner
 
 This activity creates the baseline environment used for secure report distribution.
 
+
+### Create Azure Resources
+
+- [X] Deploy an Azure SQL Database.
+- [X] Implement the networking needed rules.
+- [X] Verify these providers are registered in the subscription:
+- Microsoft.Sql
+- Microsoft.Storage
+- Microsoft.PowerPlatform
+
 ### Create Workspace Resources
 
 - [X] Open Microsoft Fabric.
 - [X] Create a new workspace named `Exp-DP600-Report-Distribution-External-Users`.
-- [X] Create a new Lakehouse.
-- [X] Upload a sample sales dataset.
-- [X] Load the dataset into a Delta table.
-- [X] Create a semantic model from the Lakehouse.
-- [X] Create a report using the semantic model.
+- [X] Define a workspace identity. 
+- [X] Create a report and get data from Azure SQL Database.
+- Select Fixed Identity using organizational credentials.
 
 <img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/de77df9b-2bde-446f-b3b6-c1ba57165099" />
 
@@ -101,34 +109,17 @@ This activity creates the baseline environment used for secure report distributi
 
 <img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/ab856ea6-11c9-4305-a25e-0fba70ca2e97" />
 
-<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/3cd678d9-c3d7-4b42-b030-5cd10a35c602" />
+<img width="1918" height="1078" alt="image" src="https://github.com/user-attachments/assets/06b0eac9-7bda-40c3-8ec9-28db54afd12e" />
 
-<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/1a91ebad-9f83-46ad-99e5-58dd0a65c481" />
+<img width="1918" height="1078" alt="image" src="https://github.com/user-attachments/assets/416b1596-8d74-4ff0-ba84-db9b4616cd6f" />
 
-<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/27ee6e8a-d34f-499f-82a4-8feadf9fbb95" />
+<img width="1918" height="1078" alt="image" src="https://github.com/user-attachments/assets/9d7f4afb-d1a3-4623-b64b-f6d44bfb8db7" />
 
-<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/688feb5b-d796-40a8-84d3-b74685e43329" />
+<img width="1918" height="1078" alt="image" src="https://github.com/user-attachments/assets/f46dca2b-0264-4838-80bf-e67f6116e4aa" />
 
-<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/e3bbdfea-a846-49cf-82fa-b5cea4a849de" />
+<img width="1918" height="1078" alt="image" src="https://github.com/user-attachments/assets/0707f911-8452-40c2-aac1-623a53222d66" />
 
-<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/97b3e48e-372f-4ada-b716-c9c0e9b9dcb6" />
-
-<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/0336fd46-e2a7-46bf-9b65-a707bb28533e" />
-
-<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/770aada6-d7c2-4862-9b87-8f24a8925faf" />
-
-<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/677397aa-04a6-40a7-b59c-bc5254885d83" />
-
-<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/47135755-0058-4c72-99ad-c3053c054590" />
-
-<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/5091c304-d86a-4776-926c-8eab431f303b" />
-
-<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/5b571245-b4da-4767-ac10-0745e35548fe" />
-
-<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/dea1b5d5-0bc9-4115-bad0-ff1d2fa764cc" />
-
-<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/0e5bc82e-afdb-4488-b043-3894ad3c2f7e" />
-
+<img width="1918" height="1078" alt="image" src="https://github.com/user-attachments/assets/c5dc73dd-5278-4769-9153-2b5d9daa6d55" />
 
 ### Validate the Environment
 
@@ -143,7 +134,7 @@ The workspace contains:
 ```text
 FabricSecurityLab
 │
-├── Lakehouse
+├── Azure SQL Server
 ├── Semantic Model
 └── Report
 ```
@@ -160,31 +151,37 @@ The sample dataset must contain a region identifier.
 
 ### Create Security Roles
 
-- [ ] Open the semantic model.
-- [ ] Create a role named `NorthAmericaPartner`.
-- [ ] Create a role named `EuropePartner`.
-- [ ] Create a role named `SouthAmericaPartner`.
-
-### Configure Row-Level Security
-
-Configure the following filter expression:
-
-```DAX
-[Region] = "North America"
-```
+- [X] Open the semantic model.
+- [X] Create a role named `NorthAmericaPartner`.
+- [X] Create a role named `EuropePartner`.
+- [X] Create a role named `SouthAmericaPartner`.
 
 Configure equivalent filters for the remaining regions.
 
 ### Validate Security
 
-- [ ] Use **View As**.
-- [ ] Test the `NorthAmericaPartner` role.
-- [ ] Test the `EuropePartner` role.
-- [ ] Test the `SouthAmericaPartner` role.
+- [X] Use **View As**.
+- [X] Test the `NorthAmericaPartner` role.
+- [X] Test the `EuropePartner` role.
+- [X] Test the `SouthAmericaPartner` role.
+
+> In some Fabric experiences, Test as role only appears after at least one role has been defined and saved.
 
 ### Expected Result
 
 Each role displays only rows belonging to the assigned region.
+
+<img width="1918" height="1078" alt="image" src="https://github.com/user-attachments/assets/3aa01f52-3011-4b6a-9bb9-871e7451029c" />
+
+<img width="1918" height="1078" alt="image" src="https://github.com/user-attachments/assets/b7ee2daf-f7db-4356-8f6b-3bb8b3c78a12" />
+
+<img width="1918" height="1078" alt="image" src="https://github.com/user-attachments/assets/d985c585-39be-45d9-8a32-28d28f4e83f6" />
+
+<img width="1918" height="1078" alt="image" src="https://github.com/user-attachments/assets/7888ca46-f708-446c-8add-023bbcdb114c" />
+
+<img width="1918" height="1078" alt="image" src="https://github.com/user-attachments/assets/642e9d6c-3cb5-47b3-b83d-4abc1167d4b6" />
+
+<img width="1918" height="1078" alt="image" src="https://github.com/user-attachments/assets/e300cf9f-2beb-4a82-beda-be3565a12224" />
 
 ---
 
@@ -195,38 +192,12 @@ This activity configures a shared authentication method between the semantic mod
 ### Review Data Source Settings
 
 - [X] Open Semantic Model Settings.
-- [ ] Navigate to Data Source Credentials.
-- [ ] Review the configured authentication method.
+- [X] Navigate to Data Source Credentials.
+- [X] Review the configured authentication method.
 
 <img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/12d3532a-31ac-47a3-a586-17c7e127410e" />
 
-<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/fce203db-b778-4673-a033-86d35b37220c" />
-
-<img width="3839" height="2155" alt="image" src="https://github.com/user-attachments/assets/f2e0c143-8741-4211-bd36-11c5015aa9f0" />
-
-
-### Configure Fixed Identity
-
-- [ ] Select Fixed Identity.
-- [ ] Configure organizational credentials.
-- [ ] Save the configuration.
-
-### Validate Authentication
-
-- [ ] Refresh the semantic model.
-- [ ] Verify successful authentication.
-- [ ] Verify successful data refresh.
-
-### Expected Result
-
-The semantic model accesses the source through a controlled service identity instead of individual user credentials.
-
-### Notes
-
-- Fixed Identity controls source authentication.
-- Fixed Identity does not replace Row-Level Security.
-- Row-Level Security controls data visibility.
-- Fixed Identity controls connectivity to data sources.
+<img width="1918" height="1078" alt="image" src="https://github.com/user-attachments/assets/90d8ccdd-530a-4b38-a7d7-043a139027d1" />
 
 ---
 
@@ -236,96 +207,38 @@ This activity packages reports into a governed distribution channel for external
 
 ### Configure App Content
 
-- [ ] Open the workspace.
-- [ ] Select **Create App**.
-- [ ] Configure the application name.
-- [ ] Configure branding settings.
-- [ ] Add the report.
-- [ ] Add the semantic model.
-- [ ] Create a navigation menu.
+- [X] Open the workspace.
+- [X] Select **Create App**.
+- [X] Configure the application name and description.
+- [X] Configure branding settings.
+- [X] Add the report.
 
 ### Configure App Audience
 
-- [ ] Create an audience named `External Partners`.
-- [ ] Add external users or groups.
-- [ ] Assign report visibility.
-- [ ] Publish the app.
+- [X] Create an audience named `External Partners`.
+- [X] Add external users or groups.
+- [X] Assign report visibility.
+- [X] Publish the app.
 
 ### Validate the App
 
-- [ ] Verify successful publication.
-- [ ] Verify audience visibility.
-- [ ] Verify report availability.
+- [X] Verify successful publication.
+- [X] Verify audience visibility.
+- [X] Verify report availability.
 
-<img width="3839" height="2158" alt="image" src="https://github.com/user-attachments/assets/49e8b414-cc54-4e60-837e-3b34a75397ce" />
+<img width="1918" height="1078" alt="image" src="https://github.com/user-attachments/assets/663911e4-0101-44df-a0ab-be063c34b201" />
 
+<img width="1918" height="1078" alt="image" src="https://github.com/user-attachments/assets/f824c8bd-95e4-4b38-b0d9-375c02f5d45e" />
+
+<img width="1918" height="1078" alt="image" src="https://github.com/user-attachments/assets/2146e202-461a-4ff2-a17b-140263c44c47" />
+
+<img width="1918" height="1078" alt="image" src="https://github.com/user-attachments/assets/4cb3f510-cd09-40ee-b674-207be80034d5" />
+
+<img width="1918" height="1078" alt="image" src="https://github.com/user-attachments/assets/4e59ce40-255a-44b2-8e18-c6cc10a0b208" />
 
 ### Expected Result
 
 The Power BI App is available for external consumption.
-
----
-
-## Activity 5: Test External Partner Access
-
-This activity validates security behavior from the perspective of an external user.
-
-### Connect as an External User
-
-- [ ] Open the published Power BI App.
-- [ ] Access the report.
-- [ ] Confirm application navigation.
-- [ ] Confirm report availability.
-
-### Validate Row-Level Security
-
-- [ ] Verify visibility of North America data.
-- [ ] Verify hidden Europe data.
-- [ ] Verify hidden South America data.
-
-### Expected Result
-
-The external partner can access reports through the Power BI App while viewing only authorized data.
-
-### Validation
-
-- [ ] Confirm visibility only for authorized records.
-- [ ] Confirm successful report rendering.
-- [ ] Confirm successful application access.
-
----
-
-## Activity 6: Analyze Security Controls
-
-This activity evaluates how different controls contribute to secure report distribution.
-
-### Review Row-Level Security
-
-- [ ] Analyze role definitions.
-- [ ] Analyze filter expressions.
-- [ ] Analyze data visibility restrictions.
-
-### Review Fixed Identity
-
-- [ ] Analyze credential management.
-- [ ] Analyze refresh behavior.
-- [ ] Analyze source authentication.
-
-### Review Power BI App Distribution
-
-- [ ] Analyze audience configuration.
-- [ ] Analyze application navigation.
-- [ ] Analyze content visibility.
-
-### Validation
-
-- [ ] Confirm secure content distribution.
-- [ ] Confirm restricted data visibility.
-- [ ] Confirm centralized content management.
-
-### Expected Result
-
-The implementation demonstrates the recommended Microsoft Fabric approach for sharing reports with external partners.
 
 # Media
 
